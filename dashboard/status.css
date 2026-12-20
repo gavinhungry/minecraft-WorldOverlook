@@ -1,0 +1,175 @@
+:root { color-scheme: only dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #eef6f6;
+  background: #0c1119;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+main { width: min(840px, 92%); margin: clamp(32px, 10vh, 110px) auto; }
+.row, .host, footer, button, strong { display: flex; align-items: center; }
+h1, p, dd { margin: 0; }
+button {
+  font: 600 14px system-ui, sans-serif;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid #394657;
+  border-radius: 9px;
+  background: #1d2837;
+  padding: 10px 15px;
+  gap: 8px;
+}
+#refresh { margin-left: auto; }
+button svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#copy { padding: 8px; color: #b3c1ce; border: none; background: transparent; }
+button:hover, #copy:hover { background: #2d3c4f; }
+button:focus-visible { outline: 2px solid #8fe7b4; outline-offset: 3px; }
+button:disabled { opacity: .6; cursor: wait; }
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #151e2a;
+  box-shadow: 0 0 0 1px #2d3a4b, 0 10px 28px #0003;
+}
+.landscape { grid-area: 1 / 1; display: block; width: 100%; height: clamp(136px, 23.5vw, 215px); }
+#orb { color: #ddf3ff; }
+#bolt, #showers, [hidden] { display: none; }
+[data-phase="day"] { --zenith: #70c4f5; --horizon: #efffe9; }
+[data-phase="dawn"] { --zenith: #818cd1; --horizon: #ffda96; }
+[data-phase="sunset"] { --zenith: #704990; --horizon: #ff9e57; }
+#sky stop:first-child { stop-color: var(--zenith, #111b40); }
+#sky stop:last-child { stop-color: var(--horizon, #587cad); }
+[data-phase]:not([data-phase="night"]) #stars,
+[data-sun] #craters { display: none; }
+[data-sun] #orb { color: #fff9be; }
+[data-phase="day"] #clouds { opacity: .78; }
+[data-phase="day"] {
+  --mountain: #709eac;
+  --snow: #e7f5f5;
+  --ridge: #529683;
+  --forest: #398568;
+  --river: #56a9d1;
+  --grass: #77b94b;
+  --ground: #397a3e;
+  --pine: #175640;
+  --needles: #308056;
+}
+[data-phase="dawn"], [data-phase="sunset"] {
+  --mountain: #64547c;
+  --snow: #ffceb8;
+  --ridge: #474764;
+  --river: #946b90;
+}
+[data-weather="rain"] { --zenith: #384f69; --horizon: #a1bac3; }
+[data-weather="thunder"], [data-phase="night"][data-weather="rain"] {
+  --zenith: #141933;
+  --horizon: #48526b;
+}
+[data-weather]:not([data-weather="clear"]) #orb,
+[data-weather]:not([data-weather="clear"]) #stars { display: none; }
+[data-weather]:not([data-weather="clear"]) #clouds { opacity: .2; }
+[data-weather="rain"] #showers { display: block; opacity: .45; }
+[data-weather="thunder"] #showers { display: block; opacity: .7; }
+[data-weather="thunder"] #bolt { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  #clouds { animation: drift 45s linear infinite alternate; }
+  #showers { animation: fall .8s steps(14) infinite; }
+  [data-weather="thunder"] #showers { animation-duration: .5s; }
+}
+@keyframes drift { to { transform: translateX(24px); } }
+@keyframes fall { to { transform: translateY(21px); } }
+
+#conditions:not([hidden]) {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-areas: "day ." "clock weather";
+  align-self: end;
+  align-items: end;
+  row-gap: 3px;
+  padding: 20px clamp(14px, 3vw, 24px) 16px;
+  background: linear-gradient(transparent, #06111b73);
+  text-shadow: 0 1px 2px #0008;
+  color: #fff;
+  font-size: 14px;
+}
+#clock { grid-area: clock; font: 700 clamp(26px, 5vw, 40px)/1.1 ui-monospace, monospace; letter-spacing: -.055em; }
+#meridiem { font-size: .52em; letter-spacing: 0; color: #d1dce8; }
+#day { grid-area: day; font-family: ui-monospace, monospace; }
+#weather { grid-area: weather; display: flex; gap: 8px; align-items: center; justify-self: end; font-weight: 650; font-size: clamp(18px, 3vw, 24px); }
+#weather svg { width: 1.25em; }
+#weather svg > * { display: none; }
+#weather[data-icon="sun"] #sun-icon,
+#weather[data-icon="moon"] #moon-icon,
+#weather[data-icon="rain"] :is(#cloud-icon, #rain-icon),
+#weather[data-icon="thunder"] :is(#cloud-icon, #thunder-icon) { display: block; }
+
+.content { padding: clamp(16px, 3vw, 24px); }
+.row, footer { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.host {
+  min-width: 0;
+  gap: 4px;
+  color: #b3c1ce;
+}
+#address {
+  font: 14px/1.5 ui-monospace, monospace;
+  padding: 4px 9px;
+  background: #0f1722;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+h1 { font-size: clamp(28px, 5.5vw, 42px); line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
+strong {
+  gap: 8px;
+  font-size: 16px;
+  padding: 8px 17px;
+  border-radius: 20px;
+  background: #2d3a4b;
+}
+strong::before { content: ""; background: currentColor; width: 9px; height: 9px; border-radius: 50%; }
+.online { color: #82edab; background: #153b30; }
+.error { color: #ffaaa1; background: #48272c; }
+.player-count { margin-left: auto; font-size: 15px; font-variant-numeric: tabular-nums; }
+#players { color: #eef6f6; font-size: 18px; }
+p, dt, .player-count, footer { color: #a9bacb; }
+p { margin-top: 2px; overflow-wrap: anywhere; }
+.stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 20px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #303d4e;
+}
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+dl div + div, dl:not([hidden]) + dl div:first-child {
+  border-left: 1px solid #303d4e;
+  padding-left: min(2.5vw, 24px);
+}
+dt { font-size: 14px; }
+dd { font-size: 18px; font-weight: 650; letter-spacing: -.015em; }
+footer { margin-top: 24px; padding-top: 18px; border-top: 1px solid #303d4e; font-size: 12px; }
+#checked::after { content: "·"; margin: 0 8px; }
+#checked-time {
+  font-family: ui-monospace, monospace;
+  font-size: calc(1em - 1px);
+  background: #0f1722;
+  padding: 2px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+@media (max-width: 620px) {
+  .row { flex-direction: column-reverse; align-items: start; }
+  .stats { grid-auto-flow: row; gap: 16px; }
+  dl:not([hidden]) + dl div:first-child { border: none; padding: 0; }
+  footer { font-size: 11px; }
+}

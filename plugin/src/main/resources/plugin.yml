@@ -1,0 +1,5 @@
+name: WorldOverlook
+version: '${version}'
+main: dashboard.worldoverlook.WorldOverlook
+api-version: '26.3'
+description: Read-only overworld status for the Minecraft dashboard

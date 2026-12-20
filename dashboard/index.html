@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1119">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minecraft</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 38'%3E%3Cpath fill='%23936143' d='M1 9 18 1l17 8v19l-17 9-17-9z'/%3E%3Cpath fill='%23744731' d='M18 17 35 9v19l-17 9z'/%3E%3Cpath fill='%2360a740' d='m1 9 17 8v9l-5-2v-3l-6-3v3l-6-3z'/%3E%3Cpath fill='%23397635' d='m18 17 17-8v8l-5 2v3l-5 2v-3l-7 3z'/%3E%3Cpath fill='%2391ce55' d='M1 9 18 1l17 8-17 9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="status.css">
+  <script src="status.js" defer></script>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="server-name">
+      <svg id="scene" class="landscape" viewBox="0 0 320 82" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#111b40"/><stop offset="1" stop-color="#587cad"/>
+          </linearGradient>
+          <pattern id="rain" width="23" height="21" patternUnits="userSpaceOnUse">
+            <path stroke="#bee5ff" stroke-width=".7" d="M2 2l-1 4m13 2-1 5m-6 2-1 3m15-16-1 3"/>
+          </pattern>
+          <g id="pine">
+            <path fill="#191f2d" d="M-2 0h4v-14h-4z"/>
+            <path fill="var(--pine, #0c2732)" d="M-9-6v-5h3v-4h-2v-4h4v-4h-2v-4h4v-6h4v6h4v4H4v4h4v4H6v4h3v5z"/>
+            <path fill="var(--needles, #165052)" d="M-9-11h3v-4h4v3h5v3h-12zm1-8h4v-4h3v4h3v2H-8zm2-8h4v-6h2v8h-6z"/>
+          </g>
+          <path id="cloud" fill="#fff" d="M0 0h10v-4h8v-3h13v5h9v2h8v4H0z"/>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h320v82H0z"/>
+        <path id="stars" fill="#cfebff" d="M10 8h1v1h-1zM34 5h1v1h-1zM64 26h1v1h-1zM79 8h1v1h-1zM107 12h1v1h-1zM125 24h1v1h-1zM134 6h1v1h-1zM152 13h1v1h-1zM181 7h1v1h-1zM197 20h1v1h-1zM247 8h1v1h-1zM267 21h1v1h-1zM311 6h1v1h-1z"/>
+        <g id="orb">
+          <path fill="currentColor" opacity=".17" d="M208 9h24v24h-24z"/>
+          <path fill="currentColor" d="M212 13h16v16h-16z"/>
+          <path id="craters" fill="#bfdef4" d="M214 16h4v4h-4zM221 22h5v3h-5zM216 25h2v2h-2z"/>
+        </g>
+        <g id="clouds" opacity=".12">
+          <use href="#cloud" x="31" y="16"/><use href="#cloud" x="139" y="26"/>
+          <use href="#cloud" x="257" y="12"/>
+        </g>
+        <path fill="var(--mountain, #26395c)" d="M0 42h54v-5h14v-6h10v-7h13v-6h11v6h6v7h10v6h9v6h8v5h25v-5h11v-6h10v-5h9v7h8v6h10v6h20v-9h10v-9h13v-6h16v9h11v6h42v40H0z"/>
+        <path fill="var(--snow, #89a4cb)" d="M68 31h10v-7h13v-6h11v6h6v7h10v6h-14v-5H94v-5h-6v5H77v3h-9z"/>
+        <path fill="var(--ridge, #1e4259)" d="M0 33h21v5h20v6h22v5h27v-5h18v5h13v5h22v4h34v-5h20v-4h19v-5h23v-5h23v6h58v37H0z"/>
+        <path fill="var(--forest, #143544)" d="M0 44h45v7h23v4h30v5h16v5h82v-4h23v-5h18v-5h26v-7h57v38H0z"/>
+        <path fill="var(--river, #345e8d)" d="M101 64h125v18H101z"/>
+        <path stroke="#87b5d8" d="M129 67h14m13 3h23m4-4h12m-51 8h17"/>
+        <use href="#pine" x="61" y="65"/><use href="#pine" x="86" y="70"/>
+        <use href="#pine" x="236" y="68"/><use href="#pine" x="257" y="61"/>
+        <path fill="var(--grass, #216058)" d="M0 59h52v5h24v4h34v4h16v5h48v-4h22v-5h18v-5h56v-7h50v26H0z"/>
+        <use href="#pine" transform="translate(26 73) scale(1.9)"/>
+        <use href="#pine" transform="translate(49 76) scale(1.25)"/>
+        <use href="#pine" transform="translate(287 70) scale(1.55)"/>
+        <use href="#pine" transform="translate(310 74) scale(2)"/>
+        <path fill="var(--ground, #103939)" d="M0 68h39v4h32v4h26v3h122v-4h23v-4h40v-5h38v16H0z"/>
+        <path id="bolt" fill="#fff9c2" d="M164 22h6l-8 11h5l-15 16 7-13h-5z"/>
+        <path id="showers" fill="url(#rain)" d="M0-21h320V82H0z"/>
+      </svg>
+      <div id="conditions" hidden>
+        <span id="day"></span>
+        <span id="clock"><span id="clock-time"></span><span id="meridiem"></span></span>
+        <span id="weather">
+          <svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">
+            <g id="sun-icon">
+              <path fill="#ffca55" d="M5 5h10v10H5zM9 0h2v3H9zM9 17h2v3H9zM0 9h3v2H0zM17 9h3v2h-3zM2 2h2v2H2zM16 2h2v2h-2zM2 16h2v2H2zM16 16h2v2h-2z"/>
+              <path fill="#fff3a1" d="M7 7h6v6H7z"/>
+            </g>
+            <path id="moon-icon" fill="#daeaff" d="M6 2h6v2H9v8h3v2h4v-2h2v4h-3v2H5v-2H3v-3H1V7h2V4h3zM15 2h2v2h-2zM12 7h2v2h-2z"/>
+            <path id="cloud-icon" fill="#cee1f2" d="M1 7h3V5h2V2h7v2h2v3h4v6H1z"/>
+            <path id="rain-icon" fill="#72caff" d="M3 15h2v4H3zM9 14h2v4H9zM15 15h2v4h-2z"/>
+            <path id="thunder-icon" fill="#ffd354" d="M9 9h5l-3 5h3l-7 6 2-5H6z"/>
+          </svg>
+          <span id="weather-label"></span>
+        </span>
+      </div>
+      <div class="content">
+        <div class="row">
+          <h1 id="server-name">Minecraft server</h1>
+          <strong id="state" role="status">Checking</strong>
+        </div>
+        <p id="message">Contacting Geyser…</p>
+        <div class="details">
+          <div class="host">
+            <span id="address"></span>
+            <button id="copy" type="button" aria-label="Copy server address" title="Copy server address">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg>
+            </button>
+          </div>
+          <span class="player-count"><b id="players">—</b> <span id="capacity"></span> players</span>
+        </div>
+        <div class="stats">
+          <dl id="world" hidden aria-label="Overworld">
+            <div><dt>Default mode</dt><dd id="mode"></dd></div>
+            <div><dt>Difficulty</dt><dd id="difficulty"></dd></div>
+          </dl>
+          <dl>
+            <div><dt>Bedrock version</dt><dd id="version">—</dd></div>
+            <div><dt>Protocol</dt><dd id="protocol">—</dd></div>
+          </dl>
+        </div>
+        <footer>
+          <div><span id="checked" hidden>checked <time id="checked-time"></time></span><span>refreshes every 60s</span></div>
+          <button id="refresh" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/></svg>
+            Refresh
+          </button>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

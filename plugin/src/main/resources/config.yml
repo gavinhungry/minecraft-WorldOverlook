@@ -1,0 +1,6 @@
+# In a Docker bridge network, use '0.0.0.0' and publish the TCP port to host loopback only.
+bind-address: '127.0.0.1'
+# TCP port. Match this in the Nginx proxy or Docker port mapping.
+port: 19133
+# Leave empty for the first loaded overworld, or specify its exact name.
+world: ''

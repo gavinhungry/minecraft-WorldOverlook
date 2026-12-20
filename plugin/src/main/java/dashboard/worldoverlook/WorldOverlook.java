@@ -2,8 +2,10 @@ package dashboard.worldoverlook;
 
 import java.io.IOException;
 import java.util.logging.Level;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.World;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.geysermc.geyser.api.GeyserApi;
 
 public final class WorldOverlook extends JavaPlugin {
   private final WorldEndpoint endpoint = new WorldEndpoint();
@@ -31,7 +33,7 @@ public final class WorldOverlook extends JavaPlugin {
     }
     getServer().getScheduler().runTaskTimer(this, this::publish, 1L, 20L);
     String host = address.contains(":") ? "[" + address + "]" : address;
-    getLogger().info("Listening at http://" + host + ":" + port + "/v1/world");
+    getLogger().info("Listening at http://" + host + ":" + port + " for /v1/world and /v1/server");
   }
 
   private World overworld() {
@@ -46,12 +48,25 @@ public final class WorldOverlook extends JavaPlugin {
 
   // Only the synchronous Paper task touches game state.
   private void publish() {
+    var server = getServer();
+    var players = server.getOnlinePlayers();
+    int bedrockPlayers = 0;
+    if (server.getPluginManager().isPluginEnabled("Geyser-Spigot")) {
+      var geyser = GeyserApi.api();
+      for (var player : players) {
+        if (geyser.isBedrockPlayer(player.getUniqueId())) bedrockPlayers++;
+      }
+    }
+    String motd = PlainTextComponentSerializer.plainText().serialize(server.motd());
+    endpoint.updateServer(motd, server.getMinecraftVersion(), server.getUnsafe().getProtocolVersion(),
+        players.size(), server.getMaxPlayers(), bedrockPlayers);
+
     World world = overworld();
     if (world == null) {
-      endpoint.clear();
+      endpoint.clearWorld();
       return;
     }
-    endpoint.update(world.getFullTime(), world.hasStorm(), world.isThundering(),
+    endpoint.updateWorld(world.getFullTime(), world.hasStorm(), world.isThundering(),
         getServer().getDefaultGameMode().name(), world.getDifficulty().name(), world.isHardcore());
   }
 

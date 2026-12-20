@@ -16,8 +16,8 @@ How it works
 
 - [dashboard/](dashboard/) is a static website that gets server status and
   player counts from Geyser.
-- [plugin/](plugin/) is a Paper plugin that provides the dashboard with
-  overworld information through a read-only HTTP endpoint.
+- [plugin/](plugin/) is a Paper plugin that provides read-only HTTP endpoints
+  for overworld and server information.
 
 Getting started
 ---------------
@@ -35,6 +35,16 @@ host.
 
 The plugin listens on `127.0.0.1:19133` by default. You can change the address
 and port in `plugins/WorldOverlook/config.yml`.
+
+`GET /v1/server` returns the first two lines of Paper's MOTD as `name` and
+`description`, the Java `version` and `protocol`, and aggregate counts:
+`players`, `maxPlayers`, `javaPlayers` and `bedrockPlayers`. It publishes no
+player names or UUIDs. The edition split requires Geyser-Spigot on the same
+Paper server. Without it, all connected players count as Java.
+
+To hide player names from Java server list pings on TCP port 25565, set
+`hide-online-players=true` in `server.properties`, leave `enable-query=false`
+and restart the server.
 
 ### Set up the dashboard
 

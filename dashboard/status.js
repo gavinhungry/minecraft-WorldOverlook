@@ -160,6 +160,7 @@ function renderWorld({ time, day, weather, gameMode, difficulty, hardcore }) {
   byId('clock-time').textContent = `${hour % 12 || 12}:${String(minutes % 60).padStart(2, '0')}`;
   byId('meridiem').textContent = hour < 12 ? ' AM' : ' PM';
   byId('weather-label').textContent = title(weather);
+  byId('weather').title = title(weather);
   byId('weather').dataset.icon = weather === 'clear' ? (time < 12000 ? 'sun' : 'moon') : weather;
   byId('mode').textContent = title(gameMode);
   byId('difficulty').textContent = title(difficulty) + (hardcore ? ' · Hardcore' : '');

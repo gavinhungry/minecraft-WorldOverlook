@@ -39,6 +39,7 @@ section {
 [data-server="occupied"] #lantern,
 [data-server="empty"] #lantern { fill: #ffda7b; filter: drop-shadow(0 0 3px #ff932e); }
 [data-server="occupied"][data-phase="day"] #windows { fill: #e9ae66; filter: none; }
+[data-phase="day"][data-weather="clear"] #smoke { fill: #52677c; opacity: .75; }
 [data-server="unavailable"] #shutters { display: block; }
 [data-server="unavailable"][data-world-unavailable] {
   --zenith: #36425d;
@@ -123,6 +124,9 @@ section {
 #day { grid-area: day; font-family: ui-monospace, monospace; }
 #weather { grid-area: weather; display: flex; gap: 8px; align-items: center; justify-self: end; font-weight: 650; font-size: clamp(18px, 3vw, 24px); }
 #weather svg { width: 1.25em; }
+@media (max-width: 560px) {
+  #weather-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
 #weather svg > * { display: none; }
 #weather[data-icon="sun"] #sun-icon,
 #weather[data-icon="moon"] #moon-icon,
@@ -238,13 +242,4 @@ dd { max-width: 100%; font-weight: 650; font-variant-numeric: tabular-nums; over
     grid-template-areas: "title status" "message players" "host host" "world world" "editions editions";
   }
   #world { justify-self: stretch; justify-content: flex-start; }
-}
-@media (max-width: 560px) {
-  #conditions {
-    align-self: stretch;
-    grid-template-areas: "day weather" "clock .";
-    grid-template-rows: 1fr auto;
-    padding-top: 12px;
-  }
-  #weather { align-self: start; }
 }

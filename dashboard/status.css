@@ -64,6 +64,7 @@ section {
   --ridge: #529683;
   --forest: #398568;
   --river: #56a9d1;
+  --shimmer: #bdefff;
   --grass: #77b94b;
   --ground: #397a3e;
   --pine: #175640;
@@ -74,7 +75,9 @@ section {
   --snow: #ffceb8;
   --ridge: #474764;
   --river: #946b90;
+  --shimmer: #ffcf94;
 }
+[data-phase="night"] { --shimmer: #b1ceec; }
 [data-weather="rain"] { --zenith: #384f69; --horizon: #a1bac3; }
 [data-weather="thunder"], [data-phase="night"][data-weather="rain"] {
   --zenith: #141933;
@@ -94,6 +97,14 @@ section {
   #smoke path:nth-child(2) { animation-delay: -1.5s; }
   #smoke path:nth-child(3) { animation-delay: -3s; }
   #clouds { animation: drift 45s linear infinite alternate; }
+  #ripples rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: shimmer 5s steps(4) infinite;
+  }
+  #ripples rect:nth-child(2) { animation-duration: 6s; animation-delay: -2s; }
+  #ripples rect:nth-child(3) { animation-duration: 4s; animation-delay: -3s; }
+  #ripples rect:nth-child(4) { animation-duration: 5.5s; animation-delay: -1s; }
   #showers { animation: fall .8s steps(14) infinite; }
   [data-weather="thunder"] #showers { animation-duration: .5s; }
 }
@@ -103,6 +114,10 @@ section {
   to { transform: translate(9px, -16px); opacity: 0; }
 }
 @keyframes drift { to { transform: translateX(24px); } }
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-2px) scaleX(.75); opacity: .45; }
+  50% { transform: translateX(2px) scaleX(1.1); opacity: 1; }
+}
 @keyframes fall { to { transform: translateY(21px); } }
 
 #conditions[hidden] { visibility: hidden; }

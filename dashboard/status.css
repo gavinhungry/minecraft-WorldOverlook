@@ -35,9 +35,15 @@ section {
 .landscape:not([data-ready]), .landscape:not([data-ready]) + #conditions { opacity: 0; }
 #orb { color: #ddf3ff; }
 #storm-bank, #showers, #smoke, #shutters, #mist, [hidden] { display: none; }
-[data-server="occupied"] #windows,
-[data-server="occupied"] #lantern,
-[data-server="empty"] #lantern { fill: #ffda7b; filter: drop-shadow(0 0 3px #ff932e); }
+[data-server="occupied"] #windows { fill: #ffda7b; filter: drop-shadow(0 0 3px #ff932e); }
+:is([data-server="occupied"], [data-server="empty"]):is([data-phase="sunset"], [data-phase="night"], [data-phase="dawn"]) #lamp-light {
+  fill: #ffea94;
+  filter: drop-shadow(0 0 3px #ff902e);
+}
+#wildflowers { opacity: .55; }
+[data-phase="day"] #wildflowers { opacity: 1; }
+#fireflies { display: none; filter: drop-shadow(0 0 1.5px #daff4a); }
+[data-phase="night"][data-weather="clear"] #fireflies { display: block; }
 [data-server="occupied"][data-phase="day"] #windows { fill: #e9ae66; filter: none; }
 [data-phase="day"][data-weather="clear"] #smoke { fill: #52677c; opacity: .75; }
 [data-server="unavailable"] #shutters { display: block; }
@@ -97,6 +103,9 @@ section {
   #smoke path:nth-child(2) { animation-delay: -1.5s; }
   #smoke path:nth-child(3) { animation-delay: -3s; }
   #clouds { animation: drift 45s linear infinite alternate; }
+  #fireflies path { animation: flicker 5s steps(6) infinite alternate; }
+  #fireflies path:nth-child(2) { animation-delay: -3s; animation-duration: 4s; }
+  #fireflies path:nth-child(3) { animation-delay: -6s; animation-duration: 7s; }
   #ripples rect {
     transform-box: fill-box;
     transform-origin: center;
@@ -114,6 +123,11 @@ section {
   to { transform: translate(9px, -16px); opacity: 0; }
 }
 @keyframes drift { to { transform: translateX(24px); } }
+@keyframes flicker {
+  0%, 100% { opacity: .1; }
+  35% { opacity: 1; transform: translate(2px, -3px); }
+  70% { opacity: .5; transform: translate(5px, 1px); }
+}
 @keyframes shimmer {
   0%, 100% { transform: translateX(-2px) scaleX(.75); opacity: .45; }
   50% { transform: translateX(2px) scaleX(1.1); opacity: 1; }

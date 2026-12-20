@@ -25,7 +25,7 @@ async function refresh() {
       throw new Error('Unexpected Geyser response');
     }
     byId('players').textContent = data.players;
-    scene.toggleAttribute('data-occupied', data.players > 0);
+    scene.dataset.server = data.players > 0 ? 'occupied' : 'empty';
     byId('capacity').textContent = `/ ${data.maxPlayers}`;
     byId('version').textContent = plainText(data.version);
     byId('protocol').textContent = data.protocol;
@@ -40,7 +40,7 @@ async function refresh() {
     document.title = 'Minecraft';
     state.className = 'error';
     state.textContent = 'Unavailable';
-    scene.removeAttribute('data-occupied');
+    scene.dataset.server = 'unavailable';
     byId('message').textContent = 'Couldn’t retrieve server status. Retrying automatically.';
     for (const id of ['players', 'version', 'protocol']) byId(id).textContent = '—';
     byId('capacity').textContent = '';
@@ -159,8 +159,10 @@ async function refreshWorld() {
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     renderWorld(await response.json());
+    scene.removeAttribute('data-world-unavailable');
   } catch {
-    // WorldOverlook is optional. Restore the night scene independently of Geyser.
+    // Only switch to misty twilight if Geyser is also unavailable.
+    scene.setAttribute('data-world-unavailable', '');
     byId('conditions').hidden = true;
     byId('world').hidden = true;
     for (const attr of ['data-phase', 'data-weather', 'data-sun']) scene.removeAttribute(attr);

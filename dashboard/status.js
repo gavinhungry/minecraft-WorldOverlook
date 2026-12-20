@@ -7,10 +7,10 @@ function plainText(value) {
   return typeof value === 'string' ? value.replace(/§./gu, '').trim() : '';
 }
 
+let checkingServer = false;
 async function refresh() {
-  const button = byId('refresh');
-  if (button.disabled) return;
-  button.disabled = true;
+  if (checkingServer) return;
+  checkingServer = true;
   const state = byId('state');
   try {
     // The web server forwards this path to Geyser on TCP port 19132.
@@ -45,12 +45,7 @@ async function refresh() {
     for (const id of ['players', 'version', 'protocol']) byId(id).textContent = '—';
     byId('capacity').textContent = '';
   } finally {
-    const now = new Date();
-    const checkedTime = byId('checked-time');
-    checkedTime.dateTime = now.toISOString();
-    checkedTime.textContent = now.toLocaleTimeString();
-    byId('checked').hidden = false;
-    button.disabled = false;
+    checkingServer = false;
   }
 }
 
@@ -174,10 +169,6 @@ async function refreshWorld() {
   }
 }
 
-byId('refresh').addEventListener('click', () => {
-  refresh();
-  refreshWorld();
-});
 // Wait for both initial responses, but cap the time the scene stays hidden.
 Promise.race([
   Promise.allSettled([refresh(), refreshWorld()]),

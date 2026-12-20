@@ -7,7 +7,7 @@ body {
   font: 16px/1.5 system-ui, sans-serif;
 }
 main { width: min(840px, 92%); margin: clamp(32px, 10vh, 110px) auto; }
-.row, .host, footer, button, strong { display: flex; align-items: center; }
+.row, .host, button, strong { display: flex; align-items: center; }
 h1, p, dd { margin: 0; }
 button {
   font: 600 14px system-ui, sans-serif;
@@ -19,12 +19,10 @@ button {
   padding: 10px 15px;
   gap: 8px;
 }
-#refresh { margin-left: auto; }
 button svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 #copy { padding: 8px; color: #b3c1ce; border: none; background: transparent; }
 button:hover, #copy:hover { background: #2d3c4f; }
 button:focus-visible { outline: 2px solid #8fe7b4; outline-offset: 3px; }
-button:disabled { opacity: .6; cursor: wait; }
 section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -132,7 +130,7 @@ section {
 #weather[data-icon="thunder"] :is(#cloud-icon, #thunder-icon) { display: block; }
 
 .content { padding: clamp(16px, 3vw, 24px); }
-.row, footer { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.row { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .details {
   display: flex;
   align-items: center;
@@ -166,7 +164,7 @@ strong::before { content: ""; background: currentColor; width: 9px; height: 9px;
 .error { color: #ffaaa1; background: #48272c; }
 .player-count { margin-left: auto; font-size: 15px; font-variant-numeric: tabular-nums; }
 #players { color: #eef6f6; font-size: 18px; }
-p, dt, .player-count, footer { color: #a9bacb; }
+p, dt, .player-count { color: #a9bacb; }
 p { margin-top: 2px; overflow-wrap: anywhere; }
 .stats {
   display: grid;
@@ -183,22 +181,11 @@ dl div + div, dl:not([hidden]) + dl div:first-child {
 }
 dt { font-size: 14px; }
 dd { font-size: 18px; font-weight: 650; letter-spacing: -.015em; }
-footer { margin-top: 24px; padding-top: 18px; border-top: 1px solid #303d4e; font-size: 12px; }
-#checked::after { content: "·"; margin: 0 8px; }
-#checked-time {
-  font-family: ui-monospace, monospace;
-  font-size: calc(1em - 1px);
-  background: #0f1722;
-  padding: 2px 5px;
-  border-radius: 4px;
-  white-space: nowrap;
-}
 @media (max-width: 620px) {
   .row { flex-wrap: nowrap; align-items: flex-start; }
   #state { flex-shrink: 0; }
   .stats { grid-auto-flow: row; gap: 16px; }
   dl:not([hidden]) + dl div:first-child { border: none; padding: 0; }
-  footer { font-size: 11px; }
 }
 @media (max-width: 560px) {
   #conditions {

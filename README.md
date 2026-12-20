@@ -14,8 +14,9 @@ light up and smoke rises from its chimney.
 How it works
 ------------
 
-- [dashboard/](dashboard/) is a static website that gets server status and
-  player counts from Geyser.
+- [dashboard/](dashboard/) is a static website that shows Java and Bedrock
+  versions, protocols, default ports and player counts. It uses Paper's total
+  and falls back to Geyser's total if `/v1/server` is unavailable.
 - [plugin/](plugin/) is a Paper plugin that provides read-only HTTP endpoints
   for overworld and server information.
 
@@ -49,12 +50,15 @@ and restart the server.
 ### Set up the dashboard
 
 Serve the contents of `dashboard/` from your web server. Configure it to forward
-these requests to Geyser and WorldOverlook, respectively:
+these requests to Geyser and WorldOverlook:
 
 | Path        | Destination                       |
 | ----------- | --------------------------------- |
 | `/v1/join`  | `http://127.0.0.1:19132/v1/join`  |
+| `/v1/server` | `http://127.0.0.1:19133/v1/server` |
 | `/v1/world` | `http://127.0.0.1:19133/v1/world` |
 
 Open the dashboard in your browser and check that the player count and overworld
-conditions appear.
+conditions appear. The Java and Bedrock indicators show whether the Paper
+and Geyser status endpoints respond, respectively. They don't test public
+connectivity to the game ports.

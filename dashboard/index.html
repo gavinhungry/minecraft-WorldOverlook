@@ -124,25 +124,45 @@
           <h1 id="server-name">Minecraft server</h1>
           <strong id="state" role="status">Checking</strong>
         </div>
-        <p id="message">Contacting Geyser…</p>
+        <p id="message">Checking server status…</p>
         <div class="details">
           <div class="host">
-            <span id="address"></span>
+            <span id="address" class="connection-value"></span>
             <button id="copy" type="button" aria-label="Copy server address" title="Copy server address">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg>
             </button>
           </div>
-          <span class="player-count"><b id="players">—</b> <span id="capacity"></span> players</span>
+          <span class="player-count"><span><b id="players">—</b> <span id="capacity"></span></span> <span>players</span></span>
         </div>
-        <div class="stats">
-          <dl id="world" hidden aria-label="Overworld">
-            <div><dt>Default mode</dt><dd id="mode"></dd></div>
-            <div><dt>Difficulty</dt><dd id="difficulty"></dd></div>
-          </dl>
-          <dl>
-            <div><dt>Bedrock version</dt><dd id="version">—</dd></div>
-            <div><dt>Protocol</dt><dd id="protocol">—</dd></div>
-          </dl>
+        <dl id="world" hidden aria-label="Overworld">
+          <div><dt>Game mode</dt><dd id="mode"></dd></div>
+          <div><dt>Difficulty</dt><dd id="difficulty"></dd></div>
+        </dl>
+        <div class="editions">
+          <div>
+            <div class="row">
+              <h2>Java Edition</h2>
+              <strong id="java-state">Checking</strong>
+            </div>
+            <dl>
+              <div><dt>Port</dt><dd class="connection-value">25565</dd></div>
+              <div><dt>Version</dt><dd id="java-version">—</dd></div>
+              <div><dt>Protocol</dt><dd id="java-protocol">—</dd></div>
+              <div><dt>Players</dt><dd id="java-players">—</dd></div>
+            </dl>
+          </div>
+          <div>
+            <div class="row">
+              <h2>Bedrock Edition</h2>
+              <strong id="bedrock-state">Checking</strong>
+            </div>
+            <dl>
+              <div><dt>Port</dt><dd class="connection-value">19132</dd></div>
+              <div><dt>Version</dt><dd id="bedrock-version">—</dd></div>
+              <div><dt>Protocol</dt><dd id="bedrock-protocol">—</dd></div>
+              <div><dt>Players</dt><dd id="bedrock-players">—</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>

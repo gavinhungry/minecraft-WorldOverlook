@@ -7,46 +7,70 @@ function plainText(value) {
   return typeof value === 'string' ? value.replace(/§./gu, '').trim() : '';
 }
 
-let checkingServer = false;
-async function refresh() {
-  if (checkingServer) return;
-  checkingServer = true;
-  const state = byId('state');
+async function fetchStatus(path, timeout) {
+  const response = await fetch(path, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(timeout)
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
+
+// Undefined until the first check completes, null when a check fails.
+const editions = { java: undefined, bedrock: undefined };
+
+function showState(id, available) {
+  const state = byId(id);
+  state.className = available ? 'online' : 'error';
+  state.textContent = available ? 'Online' : 'Unavailable';
+}
+
+function renderServer() {
+  const { java, bedrock } = editions;
+  const server = java || bedrock;
+  if (!server && (java === undefined || bedrock === undefined)) return;
+
+  const name = plainText(java?.name) || plainText(bedrock?.name);
+  document.title = name || 'Minecraft';
+  byId('server-name').textContent = name || 'Minecraft server';
+  byId('message').textContent = server
+    ? plainText(java?.description) || plainText(bedrock?.level)
+    : 'Couldn’t retrieve server status. Retrying automatically.';
+  showState('state', server);
+  scene.dataset.server = !server ? 'unavailable' : server.players > 0 ? 'occupied' : 'empty';
+  byId('players').textContent = server?.players ?? '—';
+  byId('capacity').textContent = server ? `/ ${server.maxPlayers}` : '';
+  // Geyser reports a total, not a Bedrock-only count.
+  byId('java-players').textContent = java?.javaPlayers ?? '—';
+  byId('bedrock-players').textContent = java?.bedrockPlayers ?? '—';
+}
+
+async function refreshEdition(edition, path) {
   try {
-    // The web server forwards this path to Geyser on TCP port 19132.
-    const response = await fetch('/v1/join', {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(7000)
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    if (![data.players, data.maxPlayers, data.protocol].every(Number.isInteger) ||
-        !plainText(data.version)) {
-      throw new Error('Unexpected Geyser response');
+    const data = await fetchStatus(path, 7000);
+    const counts = [data.players, data.maxPlayers, data.protocol];
+    if (edition === 'java') counts.push(data.javaPlayers, data.bedrockPlayers);
+    if (!counts.every(n => Number.isInteger(n) && n >= 0) || !plainText(data.version) ||
+        (edition === 'java' && data.javaPlayers + data.bedrockPlayers !== data.players)) {
+      throw new Error(`Unexpected ${path} response`);
     }
-    byId('players').textContent = data.players;
-    scene.dataset.server = data.players > 0 ? 'occupied' : 'empty';
-    byId('capacity').textContent = `/ ${data.maxPlayers}`;
-    byId('version').textContent = plainText(data.version);
-    byId('protocol').textContent = data.protocol;
-    const name = plainText(data.name);
-    byId('server-name').textContent = name || 'Minecraft server';
-    document.title = name || 'Minecraft';
-    byId('message').textContent = plainText(data.level);
-    state.className = 'online';
-    state.textContent = 'Online';
+    editions[edition] = data;
   } catch (error) {
-    console.warn('Server status check failed:', error);
-    document.title = 'Minecraft';
-    state.className = 'error';
-    state.textContent = 'Unavailable';
-    scene.dataset.server = 'unavailable';
-    byId('message').textContent = 'Couldn’t retrieve server status. Retrying automatically.';
-    for (const id of ['players', 'version', 'protocol']) byId(id).textContent = '—';
-    byId('capacity').textContent = '';
-  } finally {
-    checkingServer = false;
+    console.warn(`${path} status check failed:`, error);
+    editions[edition] = null;
   }
+  const data = editions[edition];
+  showState(`${edition}-state`, data);
+  byId(`${edition}-version`).textContent = plainText(data?.version) || '—';
+  byId(`${edition}-protocol`).textContent = data?.protocol ?? '—';
+  renderServer();
+}
+
+function refresh() {
+  return Promise.allSettled([
+    refreshEdition('java', '/v1/server'),
+    refreshEdition('bedrock', '/v1/join')
+  ]);
 }
 
 byId('copy').addEventListener('click', async () => {
@@ -148,15 +172,10 @@ async function refreshWorld() {
   if (checkingWorld) return;
   checkingWorld = true;
   try {
-    const response = await fetch('/v1/world', {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(5000)
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    renderWorld(await response.json());
+    renderWorld(await fetchStatus('/v1/world', 5000));
     scene.removeAttribute('data-world-unavailable');
   } catch {
-    // Only switch to misty twilight if Geyser is also unavailable.
+    // Only switch to misty twilight if both status checks also failed.
     scene.setAttribute('data-world-unavailable', '');
     byId('conditions').hidden = true;
     byId('world').hidden = true;
@@ -169,7 +188,7 @@ async function refreshWorld() {
   }
 }
 
-// Wait for both initial responses, but cap the time the scene stays hidden.
+// Cap the time the scene stays hidden while the initial checks run.
 Promise.race([
   Promise.allSettled([refresh(), refreshWorld()]),
   new Promise(resolve => setTimeout(resolve, 1500))

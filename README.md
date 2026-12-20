@@ -6,7 +6,8 @@ server without joining the game.
 
 See how many players are online, which version the server is running,
 and what time it is in the overworld. A pixel-art landscape changes
-with the in-game time and weather.
+with the in-game time and weather. When players are online, the lakeside
+cabin's windows light up and smoke rises from its chimney.
 
 ![World Overlook](screenshot.png)
 

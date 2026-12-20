@@ -1,4 +1,5 @@
 const byId = id => document.getElementById(id);
+const scene = byId('scene');
 const host = location.hostname || 'minecraft.example.com';
 byId('address').textContent = host;
 
@@ -24,6 +25,7 @@ async function refresh() {
       throw new Error('Unexpected Geyser response');
     }
     byId('players').textContent = data.players;
+    scene.toggleAttribute('data-occupied', data.players > 0);
     byId('capacity').textContent = `/ ${data.maxPlayers}`;
     byId('version').textContent = plainText(data.version);
     byId('protocol').textContent = data.protocol;
@@ -38,6 +40,7 @@ async function refresh() {
     document.title = 'Minecraft';
     state.className = 'error';
     state.textContent = 'Unavailable';
+    scene.removeAttribute('data-occupied');
     byId('message').textContent = 'Couldn’t retrieve server status. Retrying automatically.';
     for (const id of ['players', 'version', 'protocol']) byId(id).textContent = '—';
     byId('capacity').textContent = '';
@@ -59,6 +62,57 @@ byId('copy').addEventListener('click', async () => {
   }
 });
 
+// Shadow over the 16px moon, from full to new. Mirror it for waxing nights.
+const shadows = [
+  '',
+  'M16 0H10v3h2v10h-2v3h6z',
+  'M16 0H8v16h8z',
+  'M16 0H6v3H4v10h2v3h10z',
+  'M0 0h16v16H0z'
+];
+
+function renderMoon(day) {
+  const phase = ((day % 8) + 8) % 8;
+  const shade = Math.min(phase, 8 - phase);
+  const shadow = byId('moon-shadow');
+  shadow.setAttribute('d', shadows[shade]);
+  shadow.setAttribute('transform', phase > 4 ? 'translate(228 13) scale(-1 1)' : 'translate(212 13)');
+  byId('halo').setAttribute('opacity', .17 * (1 - shade / 4));
+}
+
+const bolts = [
+  'M0 0l-7 12h5l-10 14h6l-14 22M-5 16l7 5v5l6 6',
+  'M0 0l6 10h-4l9 14H5l11 24M5 15l-8 5v4l-8 8',
+  'M0 0l-3 9 8 8h-6l-6 13h5l-7 18M-3 9l-8 4-3 7'
+];
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+let strikeTimer;
+
+function scheduleStrike() {
+  strikeTimer = setTimeout(() => {
+    const lightning = byId('lightning');
+    // The landscape crops equally on both sides on narrow screens.
+    const width = Math.min(320, 82 * scene.clientWidth / scene.clientHeight);
+    const x = Math.round(160 + (Math.random() - .5) * width * .8);
+    lightning.setAttribute('transform', `translate(${x} 9)`);
+    byId('bolt').setAttribute('d', bolts[Math.floor(Math.random() * bolts.length)]);
+    const opacity = Math.random() < .25 ? [1, .1, .8, 0] : [1, 0];
+    lightning.animate({ opacity }, 150 + Math.random() * 150);
+    scheduleStrike();
+  }, 5000 + Math.random() * 15000);
+}
+
+function updateLightning() {
+  if (scene.dataset.weather === 'thunder' && motion.matches) {
+    if (!strikeTimer) scheduleStrike();
+  } else {
+    clearTimeout(strikeTimer);
+    strikeTimer = undefined;
+    for (const animation of byId('lightning').getAnimations()) animation.cancel();
+  }
+}
+motion.addEventListener('change', updateLightning);
+
 function renderWorld({ time, day, weather, gameMode, difficulty, hardcore }) {
   if (!Number.isInteger(time) || time < 0 || time >= 24000 || !Number.isSafeInteger(day) ||
       !['clear', 'rain', 'thunder'].includes(weather) || typeof hardcore !== 'boolean' ||
@@ -66,7 +120,6 @@ function renderWorld({ time, day, weather, gameMode, difficulty, hardcore }) {
     throw new Error('Unexpected world response');
   }
 
-  const scene = byId('scene');
   scene.dataset.weather = weather;
   if (time >= 23000 || time < 1000) scene.dataset.phase = 'dawn';
   else if (time < 12000) scene.dataset.phase = 'day';
@@ -75,6 +128,7 @@ function renderWorld({ time, day, weather, gameMode, difficulty, hardcore }) {
 
   // Each body crosses the sky in half a Minecraft day.
   scene.toggleAttribute('data-sun', time < 12000);
+  renderMoon(time < 12000 ? 0 : day);
   const progress = (time % 12000) / 12000;
   const x = Math.round(80 + 160 * progress);
   const y = Math.round(39 - 26 * Math.sin(Math.PI * progress));
@@ -109,9 +163,11 @@ async function refreshWorld() {
     // WorldOverlook is optional. Restore the night scene independently of Geyser.
     byId('conditions').hidden = true;
     byId('world').hidden = true;
-    for (const attr of ['data-phase', 'data-weather', 'data-sun']) byId('scene').removeAttribute(attr);
+    for (const attr of ['data-phase', 'data-weather', 'data-sun']) scene.removeAttribute(attr);
+    renderMoon(0);
     byId('orb').removeAttribute('transform');
   } finally {
+    updateLightning();
     checkingWorld = false;
   }
 }
@@ -120,7 +176,10 @@ byId('refresh').addEventListener('click', () => {
   refresh();
   refreshWorld();
 });
-refresh();
-refreshWorld();
+// Wait for both initial responses, but cap the time the scene stays hidden.
+Promise.race([
+  Promise.allSettled([refresh(), refreshWorld()]),
+  new Promise(resolve => setTimeout(resolve, 1500))
+]).then(() => scene.setAttribute('data-ready', ''));
 setInterval(refresh, 60000);
 setInterval(refreshWorld, 10000);

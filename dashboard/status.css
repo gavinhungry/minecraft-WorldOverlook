@@ -168,7 +168,8 @@ footer { margin-top: 24px; padding-top: 18px; border-top: 1px solid #303d4e; fon
   white-space: nowrap;
 }
 @media (max-width: 620px) {
-  .row { flex-direction: column-reverse; align-items: start; }
+  .row { flex-wrap: nowrap; align-items: flex-start; }
+  #state { flex-shrink: 0; }
   .stats { grid-auto-flow: row; gap: 16px; }
   dl:not([hidden]) + dl div:first-child { border: none; padding: 0; }
   footer { font-size: 11px; }

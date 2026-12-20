@@ -8,6 +8,8 @@ See how many players are online, which version the server is running,
 and what time it is in the overworld. A pixel-art landscape changes
 with the in-game time and weather.
 
+![World Overlook](screenshot.png)
+
 How it works
 ------------
 

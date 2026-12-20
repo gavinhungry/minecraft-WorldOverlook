@@ -183,5 +183,5 @@ Promise.race([
   Promise.allSettled([refresh(), refreshWorld()]),
   new Promise(resolve => setTimeout(resolve, 1500))
 ]).then(() => scene.setAttribute('data-ready', ''));
-setInterval(refresh, 60000);
-setInterval(refreshWorld, 10000);
+setInterval(refresh, 15000);
+setInterval(refreshWorld, 5000);

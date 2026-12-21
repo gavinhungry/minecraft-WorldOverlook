@@ -22,8 +22,11 @@
             <stop stop-color="#dbedff" stop-opacity=".55"/>
             <stop offset="1" stop-color="#adcbff" stop-opacity="0"/>
           </radialGradient>
-          <pattern id="rain" width="23" height="21" patternUnits="userSpaceOnUse">
-            <path stroke="#bee5ff" stroke-width=".7" d="M2 2l-1 4m13 2-1 5m-6 2-1 3m15-16-1 3"/>
+          <pattern id="far-rain" width="29" height="24" patternUnits="userSpaceOnUse">
+            <path stroke="#c5e3ff" stroke-width=".55" d="M2 5v2M9 15v3M13 1v2M19 10v3M24 20v2M27 4v3"/>
+          </pattern>
+          <pattern id="rain" width="41" height="32" patternUnits="userSpaceOnUse">
+            <path stroke="#bee5ff" stroke-width=".75" d="M2 2v4M7 21v5M15 11v3M21 25v6M26 4v4M32 17v5M39 8v3"/>
           </pattern>
           <path id="distant-pine" d="M-1 0v-3h-4v-2h2v-3h-1v-2h2v-3h1v-4h2v4h1v3h2v2h-1v3h2v2H1v3z"/>
           <g id="wildflower">
@@ -65,6 +68,10 @@
           <use href="#distant-pine" transform="translate(98 60) scale(.8)"/>
           <use href="#distant-pine" x="106" y="61"/>
           <use href="#distant-pine" transform="translate(114 64) scale(.7)"/>
+          <use href="#distant-pine" transform="translate(124 64) scale(.55)"/>
+          <use href="#distant-pine" transform="translate(131 64) scale(.85)"/>
+          <use href="#distant-pine" transform="translate(138 64) scale(.65)"/>
+          <use href="#distant-pine" transform="translate(157 64) scale(.5)"/>
           <use href="#distant-pine" transform="translate(166 64) scale(.65)"/>
           <use href="#distant-pine" transform="translate(173 64) scale(.9)"/>
           <use href="#distant-pine" transform="translate(222 57) scale(1.1)"/>
@@ -76,6 +83,18 @@
           <rect x="156" y="70" width="23" height="1"/>
           <rect x="183" y="66" width="12" height="1"/>
           <rect x="144" y="74" width="17" height="1"/>
+        </g>
+        <g class="rain" transform="skewX(-14)">
+          <path id="distant-showers" fill="url(#far-rain)" d="M0-24h342V82H0z"/>
+        </g>
+        <g class="rain" id="splashes" fill="none" stroke="#cff2ff" stroke-width=".7">
+          <ellipse cx="115" cy="66" rx="3" ry="1"/>
+          <ellipse cx="131" cy="73" rx="4" ry="1"/>
+          <ellipse cx="148" cy="68" rx="3" ry="1"/>
+          <ellipse cx="163" cy="75" rx="4" ry="1"/>
+          <ellipse cx="139" cy="66" rx="3" ry="1"/>
+          <ellipse cx="122" cy="70" rx="3" ry="1"/>
+          <ellipse cx="149" cy="75" rx="4" ry="1"/>
         </g>
         <g id="jetty">
           <path fill="#19334c" opacity=".6" d="M153 71h20v2h-20z"/>
@@ -122,6 +141,11 @@
             <path fill="#9f5b38" d="M7-10h6v9H7z"/>
             <path id="windows" fill="#192839" d="M8-9h4v4H8zm14 0h6v6h-6zm9 0h6v6h-6zM11-16h4v4h-4z"/>
             <path stroke="#603b39" d="M25-9v6M22-6h6M34-9v6M31-6h6"/>
+            <g class="rain" id="runoff" fill="#bde7ff">
+              <rect x="-5" y="-10" width="1" height="2"/>
+              <rect x="20" y="-11" width="1" height="2"/>
+              <rect x="40" y="-11" width="1" height="2"/>
+            </g>
             <path fill="#422737" d="M-4-5h10v1H-4z"/>
             <g id="shutters">
               <path fill="#483034" d="M10-17h6v6h-6zM21-10h8v8h-8zm9 0h8v8h-8z"/>
@@ -154,7 +178,13 @@
           <path d="M84 48h1v1h-1zM111 59h1v1h-1zM226 54h1v1h-1z"/>
           <path d="M101 63h1v1h-1zM164 52h1v1h-1zM264 62h1v1h-1z"/>
         </g>
-        <path id="showers" fill="url(#rain)" d="M0-21h320V82H0z"/>
+        <g class="rain" transform="skewX(-14)">
+          <path id="showers" fill="url(#rain)" d="M0-32h342V82H0z"/>
+        </g>
+        <g id="illumination" fill="#c2deff" opacity="0">
+          <path opacity=".24" d="M0 0h320v82H0z"/>
+          <path opacity=".4" d="M116 65h21v1h-21zm23 4h11v1h-11zm-10 5h17v1h-17zm23 1h14v1h-14z"/>
+        </g>
       </svg>
       <div id="conditions" hidden>
         <span id="day"></span>

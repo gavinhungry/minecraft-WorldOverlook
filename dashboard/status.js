@@ -116,7 +116,9 @@ function scheduleStrike() {
     lightning.setAttribute('transform', `translate(${x} 9)`);
     byId('bolt').setAttribute('d', bolts[Math.floor(Math.random() * bolts.length)]);
     const opacity = Math.random() < .25 ? [1, .1, .8, 0] : [1, 0];
-    lightning.animate({ opacity }, 150 + Math.random() * 150);
+    const duration = 150 + Math.random() * 150;
+    lightning.animate({ opacity }, duration);
+    byId('illumination').animate({ opacity }, duration);
     scheduleStrike();
   }, 5000 + Math.random() * 15000);
 }
@@ -127,7 +129,9 @@ function updateLightning() {
   } else {
     clearTimeout(strikeTimer);
     strikeTimer = undefined;
-    for (const animation of byId('lightning').getAnimations()) animation.cancel();
+    for (const id of ['lightning', 'illumination']) {
+      for (const animation of byId(id).getAnimations()) animation.cancel();
+    }
   }
 }
 motion.addEventListener('change', updateLightning);

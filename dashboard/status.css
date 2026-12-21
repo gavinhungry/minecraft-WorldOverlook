@@ -297,6 +297,7 @@ dd { max-width: 100%; font-weight: 650; font-variant-numeric: tabular-nums; over
 #server-name { grid-area: title; }
 #state { grid-area: status; justify-self: end; }
 #message { grid-area: message; }
+section:has([data-server="occupied"], [data-server="empty"]) #message { transform: skewX(-8deg); }
 .player-count { grid-area: players; }
 .host { grid-area: host; margin-top: 12px; }
 #world { grid-area: world; justify-self: end; justify-content: flex-end; }
